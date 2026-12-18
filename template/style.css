@@ -1,0 +1,579 @@
+/* ===== 基本設定 ===== */
+:root {
+  --mint-deep: #2F7A61;   /* 濃いめのミントグリーン（ボタンやアイコン、強調文字） */
+  --mint-main: #8FCFB7;   /* メインのパステルミントグリーン */
+  --mint-light: #D9F0E7;  /* 挿し色の薄いパステルミント */
+  --mint-pale: #F3FBF8;   /* 背景用の極薄ミント */
+  --ink: #273A33;         /* 本文の文字色（濃いめの緑がかったグレー） */
+  --ink-soft: #5C6F68;    /* 補助的な文字色 */
+  --white: #FFFFFF;
+  --shadow: 0 10px 30px rgba(39, 58, 51, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "BIZ UDGothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  color: var(--ink);
+  background: var(--mint-pale);
+  line-height: 1.7;
+}
+
+h1, h2, h3, p, ul, table {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== 文字サイズのルール（項目によって変える） ===== */
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: var(--mint-deep);
+}
+
+.slide-title {
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.slide-lead {
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  color: var(--ink-soft);
+}
+
+.stat-huge {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  color: var(--mint-deep);
+  line-height: 1.2;
+}
+
+.stat-mid {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 700;
+}
+
+.text-small {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ===== PDF保存ボタン ===== */
+.no-print {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.pdf-button {
+  background: var(--mint-deep);
+  color: var(--white);
+  border: none;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.pdf-button:hover {
+  background: #275f4c;
+  transform: translateY(-2px);
+}
+
+.pdf-hint {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  padding: 6px 12px;
+  border-radius: 10px;
+  max-width: 220px;
+  text-align: right;
+  box-shadow: var(--shadow);
+}
+
+/* ===== スライド用ナビドット ===== */
+.slide-nav {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slide-nav button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(47, 122, 97, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.slide-nav button.active {
+  background: var(--mint-deep);
+  transform: scale(1.3);
+}
+
+/* ===== スライド共通 ===== */
+.slide {
+  min-height: 100vh;
+  width: 100%;
+  padding: 64px 8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  position: relative;
+  scroll-snap-align: start;
+}
+
+.slide.bg-white { background: var(--white); }
+.slide.bg-light { background: var(--mint-light); }
+.slide.bg-pale  { background: var(--mint-pale); }
+
+.slide.bg-deep {
+  background: linear-gradient(160deg, var(--mint-main), var(--mint-light));
+}
+
+@media screen {
+  body { scroll-snap-type: y proximity; }
+}
+
+.slide-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ===== 写真・ロゴの仮枠 ===== */
+.photo-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--mint-light);
+  min-height: 160px;
+}
+
+.photo-frame.no-image {
+  border: 2px dashed var(--mint-main);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-frame .photo-placeholder-content {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 160px;
+  padding: 16px;
+  text-align: center;
+  color: var(--mint-deep);
+}
+
+.photo-frame.no-image img { display: none; }
+.photo-frame.no-image .photo-placeholder-content { display: flex; }
+
+.photo-placeholder-content svg { width: 40px; height: 40px; }
+.photo-placeholder-content p {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.logo-frame {
+  width: 180px;
+  height: 64px;
+  border-radius: 10px;
+}
+
+.logo-frame .photo-placeholder-content svg { width: 26px; height: 26px; }
+.logo-frame .photo-placeholder-content p { font-size: 0.65rem; }
+
+/* ===== 1. 表紙 ===== */
+.cover {
+  align-items: center;
+  text-align: center;
+}
+
+.cover .hero-photo {
+  width: min(560px, 80vw);
+  aspect-ratio: 16 / 9;
+}
+
+.cover .property-name {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cover .property-address {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+/* ===== 2. 物件概要 ===== */
+.overview-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.price-block {
+  border-bottom: 2px solid var(--mint-main);
+  padding-bottom: 20px;
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-list li {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--mint-light);
+}
+
+.spec-list li .label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.spec-list li .value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ===== 3. 外観写真 / 5. 室内写真 ===== */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 140px;
+  gap: 16px;
+}
+
+.photo-grid .photo-frame.span-2 { grid-column: span 2; grid-row: span 2; }
+.photo-grid .photo-frame.span-1 { grid-column: span 2; grid-row: span 1; }
+
+.photo-caption {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  background: rgba(39, 58, 51, 0.65);
+  color: var(--white);
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* ===== 4. 間取り図 ===== */
+.floorplan-wrap {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.floorplan-wrap .photo-frame > img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-list .room-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--mint-light);
+  padding-bottom: 8px;
+  font-size: 0.92rem;
+}
+
+/* ===== 6. 周辺地図 ===== */
+.map-wrap img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 56vh;
+  border-radius: 14px;
+}
+
+/* ===== 7. アクセス・周辺施設 ===== */
+.access-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.bar-row .bar-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.bar-track {
+  position: relative;
+  background: var(--mint-light);
+  border-radius: 999px;
+  height: 18px;
+}
+
+.bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mint-deep);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  min-width: 46px;
+}
+
+.bar-fill span {
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.facility-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.facility-list li {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.92rem;
+}
+
+.facility-list .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint-deep);
+  flex: none;
+}
+
+/* ===== 8. 設備・仕様 ===== */
+.equip-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.equip-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.equip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 32px;
+}
+
+.equip-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--mint-light);
+}
+
+.equip-card svg { width: 30px; height: 30px; flex: none; }
+.equip-card span { font-size: 0.92rem; font-weight: 700; }
+
+/* ===== 9. 料金・条件 ===== */
+.price-feature {
+  border-bottom: 2px solid var(--mint-main);
+  padding-bottom: 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-display-xl {
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
+  font-weight: 800;
+  color: var(--mint-deep);
+  line-height: 1;
+}
+
+.terms-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.terms-table tr {
+  border-bottom: 1px solid var(--mint-light);
+}
+
+.terms-table th, .terms-table td {
+  text-align: left;
+  padding: 16px 0;
+  font-size: 0.95rem;
+}
+
+.terms-table th {
+  width: 220px;
+  color: var(--ink-soft);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ===== 10. お問い合わせ ===== */
+.contact {
+  align-items: center;
+  text-align: center;
+}
+
+.contact-info {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.qr-frame {
+  width: 120px;
+  height: 120px;
+  margin: 12px auto 0;
+}
+
+/* ===== レイアウト補助 ===== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.footer-note {
+  position: absolute;
+  left: 8vw;
+  bottom: 24px;
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+/* ===== 印刷（PDF保存）用設定 ===== */
+@media print {
+  .no-print, .slide-nav { display: none !important; }
+
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    scroll-snap-type: none;
+  }
+
+  .slide {
+    min-height: 100vh;
+    height: 100vh;
+    page-break-after: always;
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+/* ===== 画面が狭いとき ===== */
+@media (max-width: 760px) {
+  .floorplan-wrap, .access-grid, .two-col, .overview-layout, .equip-layout {
+    grid-template-columns: 1fr;
+  }
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .equip-grid {
+    grid-template-columns: 1fr;
+  }
+}
